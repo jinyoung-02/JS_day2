@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <p id="box">마우스를 올려보세요.</p>
+
+    <script>
+        // mouseover -> 글씨 색 변경
+        // mouseout -> 글씨 원래 색으로 변경
+
+        const box = document.querySelector("#box")
+
+        function changeColorToOrange () {
+            box.style.color = "orange";
+        };
+
+        function changeColorToBlack () {
+            box.style.color = "black";
+        };
+
+        box.addEventListener("mouseover", changeColorToOrange);
+        box.addEventListener("mouseout", changeColorToBlack);
+
+        // 함수 표현식으로 한 번에 코드 입력 할 수 있음
+        // box.addEventListener("mouseover", function() {
+        //     box.style.color = "orange";
+        // });
+
+        // 화살표 함수: function 대신 () => 로 작성
+        // box.addEventListener("mouseout", () => {
+        //     box.style.color = "black";
+        // });
+
+        // 코드가 한 줄일 때만 중괄호 생략해도 됨
+        // 이벤트 리스너를 등록할 때, 함수 정의를 동시에 할 수 있음
+        // box.addEventListener("mouseover", () => box.style.color = "orange");
+        // box.addEventListener("mouseout", () => box.style.color = "black");
+
+        // 컬러 체인지 함수를 만들어서 addEventListener(이벤트, 함수) 형태로 깔끔하게 작성 가능
+        // function changeColor(color) {
+        //     box.style.color = color;
+        // };
+
+        // box.addEventListener("mouseover", () => changeColor("orange"));
+        // box.addEventListener("mouseout", () => changeColor("black"));
+    </script>
+
+</body>
+</html>
